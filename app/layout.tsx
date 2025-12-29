@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SMOVIES STUDIO",
+  title: "Senay Movie",
   description: "Your Number One Movie Site. Stream Movies, Series, and Livestreams in 4K HDR.",
   manifest: "/manifest.json",
   themeColor: "#0a0a0a",
