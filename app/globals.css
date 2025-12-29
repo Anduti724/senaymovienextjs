@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+@theme {
+  --animate-pulse-slow: pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Custom Utilities for Animations (Polyfill for tailwindcss-animate) */
+@layer utilities {
+  .animate-pulse-slow {
+    animation: pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-in {
+    animation-name: enter;
+    animation-duration: 150ms;
+    --tw-enter-opacity: initial;
+    --tw-enter-scale: initial;
+    --tw-enter-rotate: initial;
+    --tw-enter-translate-x: initial;
+    --tw-enter-translate-y: initial;
+  }
+
+  .fade-in {
+    --tw-enter-opacity: 0;
+    animation-name: enter; 
+    /* We redefine animation-name to include the enter keyframes which handles opacity */
+  }
+
+  .slide-in-from-bottom-8 {
+    --tw-enter-translate-y: 2rem; 
+  }
+
+  .slide-in-from-bottom-12 {
+    --tw-enter-translate-y: 3rem;
+  }
+  
+  @keyframes enter {
+    from {
+      opacity: var(--tw-enter-opacity, 1);
+      transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0) scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), 1) rotate(var(--tw-enter-rotate, 0));
+    }
+  }
+
+  /* Helper to make 'fade-in' actually work with the keyframes above */
+  .fade-in {
+      animation-name: fadeIn;
+  }
+  
+  .slide-in-from-bottom-8 {
+      animation-name: slideInBottom8;
+  }
+
+  .slide-in-from-bottom-12 {
+      animation-name: slideInBottom12;
+  }
+  
+  /* Simplified Keyframes for direct usage if the variable magic is too complex for simple css file */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideInBottom8 {
+    from { transform: translateY(2rem); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes slideInBottom12 {
+     from { transform: translateY(3rem); opacity: 0; }
+     to { transform: translateY(0); opacity: 1; }
+  }
+  
+  /* Applying multiple animations support */
+  .animate-in.fade-in.slide-in-from-bottom-8 {
+      animation-name: slideInBottom8; /* Combined effect */
+  }
+  
+   .animate-in.fade-in.slide-in-from-bottom-12 {
+      animation-name: slideInBottom12; /* Combined effect */
+  }
+
+  @keyframes snow {
+    0% {
+      transform: translateY(-20px) translateX(0px);
+      opacity: 0.8;
+    }
+    100% {
+      transform: translateY(110vh) translateX(20px);
+      opacity: 0.2;
+    }
+  }
+
+  .animate-snow {
+    animation-name: snow;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+}
