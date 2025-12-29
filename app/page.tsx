@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import MovieGrid from "./movie/MovieGrid";
 import SeriesGrid from "./series/MovieGrid";
-import SeasonalEffects from "./components/SeasonalEffects";
+
 import {
   Zap,
   Search,
@@ -510,7 +510,7 @@ search for movie or series with ai
               Your <span className="text-white font-bold not-italic">Number One</span> Movie Site.
             </p>
           </div>
-            <SeasonalEffects />
+          
           <div className="flex flex-col justify-end items-start lg:items-end gap-12">
             <div className="flex flex-wrap gap-8 md:gap-12 text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400">
               {['Telegram', 'Instagram', 'Contact', 'DMCA'].map(link => (
